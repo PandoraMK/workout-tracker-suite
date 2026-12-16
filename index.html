@@ -1878,7 +1878,9 @@
       const goalProgress = computeGoalProgress(appState.currentUser, profile);
       const smartNudges = computeSmartNudgesAndReminders(appState.currentUser, profile);
 
-      const headerHtml = `
+      const isHomeTab = appState.activeTab === "Train";
+
+      const headerHtml = isHomeTab ? `
         <div class="mb-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -2056,6 +2058,13 @@
           ` : ""}
         </div>
         <hr class="border-[#1E293B] mb-6" />
+      ` : `
+        <div class="mb-6 pb-4 border-b border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="handleTabSelect('Train')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 transition">
+            <span>&larr; Back to Startup Dashboard</span>
+          </button>
+          <span class="text-xs font-mono text-slate-400">${escapeHTML(appState.currentUser)} &bull; ${CURRENT_VERSION}</span>
+        </div>
       `;
 
       let pageHtml = "";
